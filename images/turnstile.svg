@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#10201E"/>
+    <stop offset="100%" stop-color="#091513"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="50%" cy="42%" r="56%">
+    <stop offset="0%" stop-color="#4CB5A7" stop-opacity="0.30"/>
+    <stop offset="55%" stop-color="#4CB5A7" stop-opacity="0.07"/>
+    <stop offset="100%" stop-color="#091513" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#4CB5A7"/>
+    <stop offset="100%" stop-color="#96D6C8"/>
+  </linearGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2="0.4" y2="1">
+    <stop offset="0%" stop-color="#96D6C8" stop-opacity="0.16"/>
+    <stop offset="100%" stop-color="#4CB5A7" stop-opacity="0.05"/>
+  </linearGradient>
+  <linearGradient id="floorfade" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#4CB5A7" stop-opacity="0.16"/>
+    <stop offset="100%" stop-color="#4CB5A7" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#96D6C8" stop-opacity="0.22"/>
+    <stop offset="100%" stop-color="#96D6C8" stop-opacity="0"/>
+  </linearGradient>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M40 0H0V40" fill="none" stroke="#96D6C8" stroke-opacity="0.05" stroke-width="1"/>
+  </pattern>
+  <filter id="soft" x="-25%" y="-25%" width="150%" height="150%">
+    <feGaussianBlur stdDeviation="9"/>
+  </filter>
+</defs>
+
+<rect width="800" height="600" fill="url(#bg)"/>
+<rect width="800" height="600" fill="url(#grid)"/>
+<rect width="800" height="600" fill="url(#glow)"/>
+
+<!-- lobby backdrop -->
+<rect x="0" y="0" width="800" height="290" fill="#10201E" fill-opacity="0.45"/>
+<g stroke="#96D6C8" stroke-opacity="0.1" stroke-width="1.4">
+  <path d="M0 290h800M140 0v290M400 0v290M660 0v290"/>
+</g>
+<rect x="296" y="70" width="208" height="120" rx="6" fill="url(#glass)" stroke="#96D6C8" stroke-opacity="0.18"/>
+<rect x="330" y="106" width="140" height="9" rx="4" fill="#96D6C8" fill-opacity="0.2"/>
+<rect x="330" y="130" width="92" height="9" rx="4" fill="#96D6C8" fill-opacity="0.13"/>
+
+<!-- three pedestals, two lanes between them -->
+<g>
+  <rect x="86" y="286" width="120" height="184" rx="20" fill="#16302C" stroke="#96D6C8" stroke-opacity="0.36" stroke-width="2.5"/>
+  <rect x="340" y="286" width="120" height="184" rx="20" fill="#16302C" stroke="#96D6C8" stroke-opacity="0.36" stroke-width="2.5"/>
+  <rect x="594" y="286" width="120" height="184" rx="20" fill="#16302C" stroke="#96D6C8" stroke-opacity="0.36" stroke-width="2.5"/>
+</g>
+
+<!-- reader plates -->
+<g>
+  <rect x="112" y="306" width="68" height="30" rx="6" fill="#091513" stroke="#4CB5A7" stroke-opacity="0.5"/>
+  <rect x="366" y="306" width="68" height="30" rx="6" fill="#091513" stroke="#4CB5A7" stroke-opacity="0.5"/>
+  <rect x="620" y="306" width="68" height="30" rx="6" fill="#091513" stroke="#96D6C8" stroke-opacity="0.3"/>
+  <path d="M130 321h30l-8 -7m8 7l-8 7" fill="none" stroke="#4CB5A7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M384 321h30l-8 -7m8 7l-8 7" fill="none" stroke="#4CB5A7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M638 321h30l-8 -7m8 7l-8 7" fill="none" stroke="#96D6C8" stroke-opacity="0.35" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+
+<!-- LANE 1 — cleared: flaps retracted into the pedestals, floor light on -->
+<rect x="196" y="352" width="14" height="106" rx="5" fill="url(#glass)" stroke="#96D6C8" stroke-opacity="0.3" stroke-width="1.5"/>
+<rect x="336" y="352" width="14" height="106" rx="5" fill="url(#glass)" stroke="#96D6C8" stroke-opacity="0.3" stroke-width="1.5"/>
+<rect x="206" y="462" width="134" height="8" rx="4" fill="url(#teal)"/>
+<rect x="206" y="286" width="134" height="6" rx="3" fill="#4CB5A7" fill-opacity="0.35"/>
+
+<!-- LANE 2 — closed: two glass leaves meeting mid-lane -->
+<g>
+  <rect x="464" y="336" width="62" height="126" rx="5" fill="url(#glass)" stroke="#96D6C8" stroke-opacity="0.45" stroke-width="2"/>
+  <rect x="530" y="336" width="62" height="126" rx="5" fill="url(#glass)" stroke="#96D6C8" stroke-opacity="0.45" stroke-width="2"/>
+  <path d="M486 358v82M562 358v82" stroke="#96D6C8" stroke-opacity="0.14" stroke-width="1.5"/>
+</g>
+<rect x="464" y="462" width="128" height="8" rx="4" fill="#96D6C8" fill-opacity="0.2"/>
+
+<!-- status strips along the pedestal tops -->
+<rect x="100" y="348" width="92" height="7" rx="3.5" fill="#4CB5A7"/>
+<rect x="354" y="348" width="92" height="7" rx="3.5" fill="#4CB5A7"/>
+<rect x="608" y="348" width="92" height="7" rx="3.5" fill="#96D6C8" fill-opacity="0.28"/>
+
+
+<rect x="0" y="470" width="800" height="130" fill="#091513" fill-opacity="0.55"/>
+<line x1="0" y1="470" x2="800" y2="470" stroke="#96D6C8" stroke-opacity="0.22" stroke-width="1.5"/>
+<rect x="150" y="470" width="500" height="90" fill="url(#floorfade)"/>
+<g stroke="#96D6C8" stroke-opacity="0.07" stroke-width="1">
+  <line x1="0" y1="504" x2="800" y2="504"/>
+  <line x1="0" y1="544" x2="800" y2="544"/>
+</g>
+
+<g opacity="1">
+  <circle cx="102" cy="512" r="4" fill="#4CB5A7"/>
+  <circle cx="102" cy="512" r="9" fill="none" stroke="#4CB5A7" stroke-opacity="0.4" stroke-width="1"/>
+  <path d="M120 509h34M120 516h20" stroke="#4CB5A7" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+</g>
+
+<g opacity="0.35">
+  <circle cx="608" cy="512" r="4" fill="#96D6C8"/>
+  <circle cx="608" cy="512" r="9" fill="none" stroke="#96D6C8" stroke-opacity="0.4" stroke-width="1"/>
+  <path d="M626 509h34M626 516h20" stroke="#96D6C8" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+</g>
+
+<rect width="800" height="600" fill="none" stroke="#96D6C8" stroke-opacity="0.10" stroke-width="2"/>
+</svg>

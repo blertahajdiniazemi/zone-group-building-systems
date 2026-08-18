@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zone Building Systems — Dyer automatike, kontroll qasjeje, parking dhe turnstile</title>
+<meta name="description" content="Zone Building Systems projekton dhe integron dyer automatike, kontroll qasjeje, sisteme parkingu, barriera, porta, turnstile dhe interfon për ndërtesa banimi, biznesi dhe publike në Kosovë.">
+<meta name="theme-color" content="#091513">
+<link rel="canonical" href="https://building-systems.zonegroup-ks.com/">
+<meta property="og:title" content="Zone Building Systems — Kontroll inteligjent për çdo hyrje">
+<meta property="og:description" content="Dyer automatike, kontroll i qasjes, parking, barriera, porta dhe turnstile — të integruara si një sistem i vetëm.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://building-systems.zonegroup-ks.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..700&family=Outfit:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.className += " js";</script>
+</head>
+<body>
+
+<a class="skiplink" href="#main">Kalo te përmbajtja</a>
+
+<!-- ============================================================
+     Ambient field. Two very low-opacity teal masses over a
+     blueprint grid. Calm on purpose: this is a building, not a
+     lava lamp.
+     ============================================================ -->
+<div class="field" aria-hidden="true">
+  <span class="field__grid"></span>
+  <span class="field__mass field__mass--a"></span>
+  <span class="field__mass field__mass--b"></span>
+  <span class="field__grain"></span>
+</div>
+
+<!-- ============================================================
+     SIGNATURE — the access rail. A circulation path down the
+     right edge. Each section is a node; nodes switch from
+     pending to cleared as you pass them.
+     ============================================================ -->
+<nav class="rail" id="rail" aria-label="Pozicioni në faqe">
+  <span class="rail__track"><span class="rail__fill" id="railFill"></span></span>
+  <ol class="rail__nodes" id="railNodes"></ol>
+  <span class="rail__readout" id="railReadout">00</span>
+</nav>
+
+<header class="topbar" id="topbar">
+  <div class="topbar__inner">
+    <a class="wordmark" href="#top" aria-label="Zone Building Systems, ballina">
+      <span class="wordmark__gate" aria-hidden="true">
+        <span class="wordmark__leaf"></span><span class="wordmark__leaf"></span>
+      </span>
+      <span class="wordmark__text">
+        <span class="wordmark__top">ZONE</span>
+        <span class="wordmark__bottom">BUILDING SYSTEMS</span>
+      </span>
+    </a>
+
+    <nav class="mainnav" id="mainnav" aria-label="Navigimi kryesor">
+      <a href="#sistemet">Sistemet</a>
+      <a href="#rrjedha">Rrjedha</a>
+      <a href="#qasja">Qasja</a>
+      <a href="#parking">Parking</a>
+      <a href="#integrimi">Integrimi</a>
+      <a href="#procesi">Procesi</a>
+    </nav>
+
+    <div class="topbar__actions">
+      <a class="ghostbtn" id="topbarCall" href="tel:CALL_PHONE_DIGITS">
+        <span class="ghostbtn__icon" aria-hidden="true">
+          <svg viewBox="0 0 16 16" width="13" height="13"><path d="M3 2h3l1.4 3.2-1.8 1.3a9 9 0 0 0 3.9 3.9l1.3-1.8L14 10v3a1 1 0 0 1-1.1 1A11.6 11.6 0 0 1 2 3.1 1 1 0 0 1 3 2Z" fill="currentColor"/></svg>
+        </span>
+        <span id="topbarPhone">—</span>
+      </a>
+      <a class="btn btn--primary btn--sm" href="#oferta">Kërko ofertë</a>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mobilenav" aria-label="Hap menynë">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobilenav" id="mobilenav" hidden>
+    <a href="#sistemet">Sistemet tona</a>
+    <a href="#rrjedha">Nga hyrja te kontrolli</a>
+    <a href="#qasja">Kontroll i qasjes</a>
+    <a href="#parking">Parking dhe automjete</a>
+    <a href="#dyer">Dyer automatike</a>
+    <a href="#turnstile">Turnstile</a>
+    <a href="#integrimi">Integrimi i sistemeve</a>
+    <a href="#pse">Pse ne</a>
+    <a href="#procesi">Si funksionon</a>
+    <a class="mobilenav__cta" href="#oferta">Kërko ofertë</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section class="hero" id="top" data-zone="Ballina">
+  <div class="hero__inner">
+    <div class="hero__col">
+      <p class="hero__eyebrow reveal" data-delay="0">
+        <span class="tick" aria-hidden="true"></span>
+        <span id="heroEyebrow">—</span>
+      </p>
+      <h1 class="hero__title reveal" data-delay="1">
+        <span class="hero__line" id="heroTitleA">—</span>
+        <span class="hero__line hero__line--accent" id="heroTitleB">—</span>
+      </h1>
+      <p class="hero__tagline reveal" data-delay="2" id="heroTagline">—</p>
+      <div class="hero__ctas reveal" data-delay="3">
+        <a class="btn btn--primary" href="#oferta" id="heroCta1">Kërko ofertë</a>
+        <a class="btn btn--secondary" href="#sistemet" id="heroCta2">Shiko sistemet</a>
+      </div>
+      <dl class="hero__facts reveal" data-delay="4" id="heroFacts"></dl>
+    </div>
+
+    <!-- ────────────────────────────────────────
+         The thesis of the whole site, in one diagram: two lanes,
+         person and vehicle, each running identify → authorise →
+         open. Runs once every 14s, then rests.
+         ──────────────────────────────────────── -->
+    <div class="hero__diagram reveal" data-delay="2">
+      <div class="diagram">
+        <div class="diagram__head">
+          <span class="diagram__label">Rrjedha e qasjes</span>
+          <span class="diagram__live"><span class="diagram__dot"></span>Sistemi aktiv</span>
+        </div>
+
+        <svg class="diag" viewBox="0 0 460 380" role="img" aria-label="Diagram: personi kalon te lexuesi dhe dera hapet; automjeti njihet nga kamera dhe barriera ngrihet.">
+          <!-- lane 1 : person ─────────────────────────────────── -->
+          <text class="diag__lane" x="14" y="26">01 ─ PERSONI</text>
+
+          <path class="diag__wire" d="M52 62 H150" />
+          <path class="diag__wire" d="M196 62 H268" />
+          <path class="diag__pulse diag__pulse--a" d="M52 62 H150" />
+          <path class="diag__pulse diag__pulse--b" d="M196 62 H268" />
+
+          <g class="diag__glyph">
+            <circle cx="30" cy="52" r="7"/>
+            <path d="M18 78 v-8 a12 12 0 0 1 24 0 v8"/>
+          </g>
+          <text class="diag__cap" x="30" y="96" text-anchor="middle">Vizitor</text>
+
+          <g class="diag__unit diag__unit--reader">
+            <rect x="152" y="40" width="42" height="44" rx="7"/>
+            <circle class="diag__led" cx="173" cy="55" r="4"/>
+            <path d="M164 70 h18 M164 76 h11"/>
+          </g>
+          <text class="diag__cap" x="173" y="102" text-anchor="middle">Lexues</text>
+
+          <!-- automatic door: the leaves retract into pockets either side -->
+          <g class="diag__door">
+            <rect class="diag__leaf diag__leaf--l" x="304" y="30" width="58" height="66" rx="3"/>
+            <rect class="diag__leaf diag__leaf--r" x="364" y="30" width="58" height="66" rx="3"/>
+            <rect class="diag__pocket" x="272" y="28" width="32" height="70"/>
+            <rect class="diag__pocket" x="422" y="28" width="32" height="70"/>
+            <rect class="diag__frame" x="300" y="26" width="126" height="74" rx="5"/>
+            <line class="diag__track" x1="272" y1="26" x2="454" y2="26"/>
+          </g>
+          <text class="diag__cap" x="363" y="120" text-anchor="middle">Derë automatike</text>
+
+          <!-- divider ────────────────────────────────────────── -->
+          <line class="diag__rule" x1="14" y1="158" x2="446" y2="158"/>
+
+          <!-- lane 2 : vehicle ────────────────────────────────── -->
+          <text class="diag__lane" x="14" y="196">02 ─ AUTOMJETI</text>
+
+          <path class="diag__wire" d="M72 250 H160" />
+          <path class="diag__wire" d="M206 250 H286" />
+          <path class="diag__pulse diag__pulse--c" d="M72 250 H160" />
+          <path class="diag__pulse diag__pulse--d" d="M206 250 H286" />
+
+          <g class="diag__glyph">
+            <path d="M16 254 v-9 l9-11 h26 l9 11 v9 z"/>
+            <circle cx="27" cy="258" r="4.5"/>
+            <circle cx="53" cy="258" r="4.5"/>
+          </g>
+          <text class="diag__cap" x="40" y="282" text-anchor="middle">Automjet</text>
+
+          <g class="diag__unit diag__unit--cam">
+            <rect x="162" y="228" width="44" height="26" rx="5"/>
+            <path d="M206 236 l12 -7 v20 l-12 -7 z"/>
+            <circle class="diag__led" cx="176" cy="241" r="3.5"/>
+          </g>
+          <text class="diag__cap" x="184" y="274" text-anchor="middle">ANPR / RFID</text>
+
+          <!-- barrier: the arm lifts clear of the lane, not of the lane above -->
+          <g class="diag__barrier">
+            <rect class="diag__housing" x="286" y="240" width="22" height="50" rx="4"/>
+            <line class="diag__ground" x1="286" y1="290" x2="446" y2="290"/>
+            <g class="diag__arm">
+              <line x1="297" y1="244" x2="393" y2="244"/>
+              <rect x="326" y="240" width="10" height="8" rx="1.5"/>
+              <rect x="356" y="240" width="10" height="8" rx="1.5"/>
+            </g>
+          </g>
+          <text class="diag__cap" x="366" y="312" text-anchor="middle">Barrierë</text>
+        </svg>
+
+        <div class="diagram__foot">
+          <span class="chip chip--state" id="diagState">
+            <span class="chip__dot"></span><span class="chip__text">Pritje</span>
+          </span>
+          <span class="diagram__hint">Identifikim → autorizim → hyrje</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Capability ticker: flows left to right, the direction of entry -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__row" id="tickerRow"></div>
+</div>
+
+<!-- ============================================================
+     SISTEMET TONA
+     ============================================================ -->
+<section class="section" id="sistemet" data-zone="Sistemet">
+  <div class="shell">
+    <header class="secthead reveal">
+      <p class="eyebrow"><span class="tick" aria-hidden="true"></span>Sistemet tona</p>
+      <h2 class="secttitle">Nëntë sisteme që kontrollojnë të njëjtën gjë: hyrjen.</h2>
+      <p class="sectlead">Secili funksionon veç. Bashkë, ato bëhen një sistem i vetëm hyrjeje për tërë objektin.</p>
+    </header>
+
+    <div class="filterbar reveal">
+      <div class="filterbar__buttons" id="systemFilters" role="group" aria-label="Filtro sistemet"></div>
+      <span class="filterbar__count" id="systemCount"></span>
+    </div>
+
+    <div class="grid grid--systems" id="systemsGrid"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     NGA HYRJA DERI TE KONTROLLI
+     ============================================================ -->
+<section class="section section--surface" id="rrjedha" data-zone="Rrjedha">
+  <div class="shell">
+    <header class="secthead reveal">
+      <p class="eyebrow"><span class="tick" aria-hidden="true"></span>Nga hyrja deri te kontrolli</p>
+      <h2 class="secttitle">Çdo hyrje kalon nëpër pesë hapa. Vizitori sheh vetëm një.</h2>
+      <p class="sectlead">Ky është procesi që ndodh mes momentit kur dikush afrohet te dera dhe momentit kur dera hapet.</p>
+    </header>
+
+    <div class="flow reveal" id="flow">
+      <div class="flow__track" aria-hidden="true"><span class="flow__fill" id="flowFill"></span></div>
+      <ol class="flow__steps" id="flowSteps"></ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     KONTROLL I QASJES
+     ============================================================ -->
+<section class="section" id="qasja" data-zone="Kontroll i qasjes">
+  <div class="shell">
+    <div class="split">
+      <div class="split__text reveal">
+        <p class="eyebrow"><span class="tick" aria-hidden="true"></span>Kontroll i qasjes</p>
+        <h2 class="secttitle">Qasje vetëm për personat e autorizuar.</h2>
+        <p class="sectlead">Qasja menaxhohet sipas personit, zonës, orarit dhe rolit. Një kartelë e humbur bllokohet për tridhjetë sekonda, jo duke ndërruar bravat.</p>
+        <ul class="ticklist" id="accessPoints"></ul>
+        <a class="btn btn--secondary" href="#oferta">Kërko konsultim</a>
+      </div>
+
+      <div class="split__visual reveal" data-delay="1">
+        <div class="panel">
+          <div class="panel__head">
+            <span class="panel__title">Rregullat e qasjes</span>
+            <span class="panel__meta">Ndërtesa A · 6 rregulla</span>
+          </div>
+          <div class="panel__scroll">
+            <table class="ruletable" id="ruleTable"></table>
+          </div>
+          <p class="panel__note">Pamje ilustruese e mënyrës si organizohen lejet. Ndërfaqja reale varet nga platforma e zgjedhur.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PARKING DHE AUTOMJETE
+     ============================================================ -->
+<section class="section section--surface" id="parking" data-zone="Parking">
+  <div class="shell">
+    <div class="split split--reverse">
+      <div class="split__text reveal">
+        <p class="eyebrow"><span class="tick" aria-hidden="true"></span>Parking dhe qasje për automjete</p>
+        <h2 class="secttitle">Hyrje, dalje dhe menaxhim më i organizuar i parkingut.</h2>
+        <p class="sectlead">Radhët në rampë nuk zgjidhen me barrierë më të shpejtë, por me rregull më të qartë se kush hyn pa u ndalur dhe kush duhet të identifikohet.</p>
+        <ul class="ticklist">
+          <li>Banorët dhe stafi hyjnë me RFID ose me njohje të targës, pa ndalesë</li>
+          <li>Vizitorët marrin biletë ose leje të përkohshme me QR</li>
+          <li>Barrierat hyrëse dhe dalëse punojnë me të njëjtin sistem</li>
+          <li>Vendet e zëna dhe të lira mund të shfaqen në hyrje</li>
+          <li>Raporte për hyrjet, daljet dhe kohëzgjatjen e qëndrimit</li>
+        </ul>
+        <div class="statrow">
+          <div class="stat"><span class="stat__value">RFID</span><span class="stat__label">Banorë dhe staf</span></div>
+          <div class="stat"><span class="stat__value">ANPR</span><span class="stat__label">Njohje e targës</span></div>
+          <div class="stat"><span class="stat__value">QR</span><span class="stat__label">Vizitorë</span></div>
+        </div>
+      </div>
+      <figure class="split__visual reveal" data-delay="1">
+        <img class="shot" src="images/parking.svg" alt="Hyrje parkingu me barrierë automatike, kamerë për njohjen e targave dhe kolonë kontrolli." loading="lazy">
+        <figcaption class="shot__cap">Hyrje parkingu me barrierë, kolonë kontrolli dhe njohje të targave</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     DYER AUTOMATIKE
+     ============================================================ -->
+<section class="section" id="dyer" data-zone="Dyer automatike">
+  <div class="shell">
+    <div class="split">
+      <div class="split__text reveal">
+        <p class="eyebrow"><span class="tick" aria-hidden="true"></span>Dyer automatike</p>
+        <h2 class="secttitle">Hyrje automatike. Lëvizje më e lehtë.</h2>
+        <p class="sectlead">Dera kryesore është pajisja më e përdorur e një ndërtese. Ajo duhet të hapet butë, të mbyllet sigurt dhe të mos ndalet kurrë në orët me fluks.</p>
+        <ul class="ticklist">
+          <li>Sensorë prezence dhe sensorë sigurie që ndalojnë mbylljen mbi person</li>
+          <li>Mod nate, hapje e pjesshme dhe hapje vetëm për dalje</li>
+          <li>Hapje automatike në rast alarmi zjarri</li>
+          <li>Integrim me kontrollin e qasjes për orare dhe leje</li>
+        </ul>
+      </div>
+      <figure class="split__visual reveal" data-delay="1">
+        <img class="shot" src="images/dyer-automatike.svg" alt="Derë rrëshqitëse automatike me dy krahë në hyrjen e një lobi." loading="lazy">
+        <figcaption class="shot__cap">Derë rrëshqitëse automatike me sensorë prezence</figcaption>
+      </figure>
+    </div>
+
+    <div class="envgrid" id="envGrid"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TURNSTILE
+     ============================================================ -->
+<section class="section section--surface" id="turnstile" data-zone="Turnstile">
+  <div class="shell">
+    <div class="split split--reverse">
+      <div class="split__text reveal">
+        <p class="eyebrow"><span class="tick" aria-hidden="true"></span>Turnstile dhe fluksi i njerëzve</p>
+        <h2 class="secttitle">Menaxhim i kontrolluar i fluksit të njerëzve.</h2>
+        <p class="sectlead">Një derë e vetme lejon disa persona të kalojnë me një autorizim. Turnstile-t e ndalin këtë: një autorizim, një kalim, dhe një evidencë e saktë e asaj se kush ndodhet brenda.</p>
+        <ul class="ticklist">
+          <li>Speed gate me xham për recepsione përfaqësuese</li>
+          <li>Turnstile tripod për hyrje operative dhe objekte industriale</li>
+          <li>Kalim i gjerë për qasje me karrocë me rrota</li>
+          <li>Hapje e plotë automatike në rast emergjence</li>
+          <li>Lidhje me evidencën e orarit të punës</li>
+        </ul>
+      </div>
+      <figure class="split__visual reveal" data-delay="1">
+        <img class="shot" src="images/turnstile.svg" alt="Speed gate me xham në recepsionin e një qendre biznesi." loading="lazy">
+        <figcaption class="shot__cap">Speed gate me xham në hyrje të një qendre biznesi</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     INTEGRIMI I SISTEMEVE
+     ============================================================ -->
+<section class="section" id="integrimi" data-zone="Integrimi">
+  <div class="shell">
+    <header class="secthead secthead--center reveal">
+      <p class="eyebrow"><span class="tick" aria-hidden="true"></span>Integrimi i sistemeve</p>
+      <h2 class="secttitle">Një hyrje. Një sistem. Kontroll më i plotë.</h2>
+      <p class="sectlead">Dyert, qasja, parkingu dhe turnstile-t nuk kanë pse të jenë shtatë sisteme të ndara me shtatë ndërfaqe. Ne i lidhim në një ekosistem të vetëm hyrjeje.</p>
+    </header>
+
+    <div class="hub reveal">
+      <p class="hub__label">Sistemet e hyrjes</p>
+      <div class="hub__chips" id="hubInputs"></div>
+
+      <svg class="hub__funnel" viewBox="0 0 700 90" preserveAspectRatio="none" aria-hidden="true">
+        <g class="hub__lines">
+          <path pathLength="100" d="M50 0 C50 55 350 40 350 90"/>
+          <path pathLength="100" d="M150 0 C150 55 350 40 350 90"/>
+          <path pathLength="100" d="M250 0 C250 50 350 45 350 90"/>
+          <path pathLength="100" d="M350 0 V90"/>
+          <path pathLength="100" d="M450 0 C450 50 350 45 350 90"/>
+          <path pathLength="100" d="M550 0 C550 55 350 40 350 90"/>
+          <path pathLength="100" d="M650 0 C650 55 350 40 350 90"/>
+        </g>
+      </svg>
+
+      <div class="hub__core">
+        <span class="hub__core-mark">ZONE BUILDING SYSTEMS</span>
+        <span class="hub__core-text">Një ekosistem i integruar hyrjeje dhe kontrolli</span>
+      </div>
+
+      <svg class="hub__funnel hub__funnel--out" viewBox="0 0 700 90" preserveAspectRatio="none" aria-hidden="true">
+        <g class="hub__lines">
+          <path pathLength="100" d="M350 0 C350 45 100 40 100 90"/>
+          <path pathLength="100" d="M350 0 C350 45 200 45 200 90"/>
+          <path pathLength="100" d="M350 0 C350 50 300 50 300 90"/>
+          <path pathLength="100" d="M350 0 C350 50 400 50 400 90"/>
+          <path pathLength="100" d="M350 0 C350 45 500 45 500 90"/>
+          <path pathLength="100" d="M350 0 C350 45 600 40 600 90"/>
+        </g>
+      </svg>
+
+      <p class="hub__label">Lidhje të mundshme</p>
+      <div class="hub__chips hub__chips--out" id="hubOutputs"></div>
+      <p class="hub__note" id="hubNote">—</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     OBJEKTET
+     ============================================================ -->
+<section class="section section--tight section--surface" id="objektet" data-zone="Objektet">
+  <div class="shell">
+    <div class="split split--narrow">
+      <div class="split__text reveal">
+        <p class="eyebrow"><span class="tick" aria-hidden="true"></span>Objektet që mbulojmë</p>
+        <h2 class="secttitle">Nga një portë shtëpie deri te një kompleks me qindra hyrje.</h2>
+      </div>
+      <div class="split__text reveal" data-delay="1">
+        <p class="sectlead">Kërkesat ndryshojnë sipas objektit. Një spital ka nevojë për hyrje pa kontakt dhe qasje të kufizuar në zona; një depo ka nevojë për porta industriale dhe kontroll të furnitorëve. Zgjidhja projektohet pas vlerësimit, jo para tij.</p>
+        <div class="chips" id="facilityChips"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PSE NE
+     ============================================================ -->
+<section class="section" id="pse" data-zone="Pse ne">
+  <div class="shell">
+    <header class="secthead reveal">
+      <p class="eyebrow"><span class="tick" aria-hidden="true"></span>Pse Zone Building Systems</p>
+      <h2 class="secttitle">Instalimi është një ditë pune. Sistemi është dhjetë vjet përdorim.</h2>
+    </header>
+    <div class="grid grid--why" id="whyGrid"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PROCESI
+     ============================================================ -->
+<section class="section section--surface" id="procesi" data-zone="Procesi">
+  <div class="shell">
+    <header class="secthead reveal">
+      <p class="eyebrow"><span class="tick" aria-hidden="true"></span>Si funksionon</p>
+      <h2 class="secttitle">Tetë hapa nga telefonata deri te sistemi që punon vetë.</h2>
+    </header>
+    <ol class="steps" id="processSteps"></ol>
+  </div>
+</section>
+
+<!-- ============================================================
+     MIRËMBAJTJE
+     ============================================================ -->
+<section class="section section--tight" id="mirembajtje" data-zone="Mirëmbajtje">
+  <div class="shell">
+    <div class="callout reveal">
+      <div class="callout__text">
+        <p class="eyebrow"><span class="tick" aria-hidden="true"></span>Mirëmbajtje dhe servis</p>
+        <h2 class="secttitle secttitle--sm">Sistemet e hyrjes duhet të funksionojnë çdo ditë, pa komplikime.</h2>
+        <p class="sectlead">Mirëmbajmë sistemet që i instalojmë vetë dhe sisteme ekzistuese të instaluara nga të tjerët — përfshirë modernizimin e pajisjeve të vjetruara.</p>
+      </div>
+      <ul class="callout__list">
+        <li>Inspektim dhe diagnostikim</li>
+        <li>Mirëmbajtje preventive sipas planit</li>
+        <li>Rregullim mekanik dhe elektronik</li>
+        <li>Ndërrim sensorësh dhe rikonfigurim</li>
+        <li>Zëvendësim komponentësh</li>
+        <li>Modernizim i sistemeve ekzistuese</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     KËRKO OFERTË
+     ============================================================ -->
+<section class="section" id="oferta" data-zone="Kërko ofertë">
+  <div class="shell">
+    <div class="quote">
+      <div class="quote__intro reveal">
+        <p class="eyebrow"><span class="tick" aria-hidden="true"></span><span id="quoteEyebrow">Kërko ofertë</span></p>
+        <h2 class="secttitle" id="quoteTitle">—</h2>
+        <p class="sectlead" id="quoteText">—</p>
+        <div class="quote__contact">
+          <a class="quote__line" id="quotePhone" href="tel:CALL_PHONE_DIGITS">
+            <span class="quote__line-label">Telefon</span>
+            <span class="quote__line-value">—</span>
+          </a>
+          <a class="quote__line" id="quoteEmail" href="#">
+            <span class="quote__line-label">E-mail</span>
+            <span class="quote__line-value">—</span>
+          </a>
+          <div class="quote__line">
+            <span class="quote__line-label">Orari</span>
+            <span class="quote__line-value" id="quoteHours">—</span>
+          </div>
+        </div>
+      </div>
+
+      <form class="form reveal" id="quoteForm" novalidate data-delay="1">
+        <fieldset class="form__group">
+          <legend class="form__label" id="labSystems">—</legend>
+          <p class="form__hint" id="hintSystems">—</p>
+          <div class="chips chips--select" id="quoteSystems"></div>
+          <p class="form__error" id="errSystems" hidden></p>
+        </fieldset>
+
+        <div class="form__row">
+          <div class="form__field">
+            <label class="form__label" for="qName" id="labName">—</label>
+            <input class="form__input" id="qName" name="name" type="text" autocomplete="name">
+            <p class="form__error" id="errName" hidden></p>
+          </div>
+          <div class="form__field">
+            <label class="form__label" for="qPhone" id="labPhone">—</label>
+            <input class="form__input" id="qPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel">
+            <p class="form__error" id="errPhone" hidden></p>
+          </div>
+        </div>
+
+        <div class="form__row">
+          <div class="form__field">
+            <label class="form__label" for="qEmail" id="labEmail">—</label>
+            <input class="form__input" id="qEmail" name="email" type="email" autocomplete="email">
+            <p class="form__error" id="errEmail" hidden></p>
+          </div>
+          <div class="form__field">
+            <label class="form__label" for="qCity" id="labCity">—</label>
+            <input class="form__input" id="qCity" name="city" type="text" autocomplete="address-level2">
+          </div>
+        </div>
+
+        <div class="form__field">
+          <label class="form__label" for="qFacility" id="labFacility">—</label>
+          <select class="form__input form__select" id="qFacility" name="facility"></select>
+          <p class="form__error" id="errFacility" hidden></p>
+        </div>
+
+        <div class="form__field">
+          <label class="form__label" for="qMessage" id="labMessage">—</label>
+          <p class="form__hint" id="hintMessage">—</p>
+          <textarea class="form__input form__textarea" id="qMessage" name="message" rows="4"></textarea>
+          <p class="form__error" id="errMessage" hidden></p>
+        </div>
+
+        <div class="form__actions">
+          <button class="btn btn--primary" type="submit" id="btnSubmit">Dërgo në WhatsApp</button>
+          <button class="btn btn--secondary" type="button" id="btnEmail">Dërgo me e-mail</button>
+        </div>
+        <p class="form__privacy" id="formPrivacy">—</p>
+      </form>
+
+      <div class="sent" id="quoteSent" hidden>
+        <span class="sent__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26"><path d="M4 12.5 9.5 18 20 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <h3 class="sent__title" id="sentTitle">—</h3>
+        <p class="sent__text" id="sentText">—</p>
+        <pre class="sent__body" id="sentBody"></pre>
+        <div class="form__actions">
+          <button class="btn btn--secondary" type="button" id="btnCopy">Kopjo kërkesën</button>
+          <button class="btn btn--ghost" type="button" id="btnReset">Plotëso një kërkesë të re</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="footer" data-zone="Kontakt">
+  <div class="shell">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <span class="wordmark wordmark--footer">
+          <span class="wordmark__gate" aria-hidden="true">
+            <span class="wordmark__leaf"></span><span class="wordmark__leaf"></span>
+          </span>
+          <span class="wordmark__text">
+            <span class="wordmark__top">ZONE</span>
+            <span class="wordmark__bottom">BUILDING SYSTEMS</span>
+          </span>
+        </span>
+        <p class="footer__line" id="footerLine">—</p>
+        <a class="btn btn--primary btn--sm" href="#oferta">Kërko ofertë</a>
+      </div>
+      <div class="footer__cols" id="footerCols"></div>
+      <div class="footer__contact">
+        <p class="footer__coltitle">Kontakt</p>
+        <a class="footer__link footer__link--strong" id="footerPhone" href="tel:CALL_PHONE_DIGITS">—</a>
+        <a class="footer__link" id="footerEmail" href="#">—</a>
+        <p class="footer__link footer__link--muted" id="footerCity">—</p>
+        <p class="footer__link footer__link--muted" id="footerHours">—</p>
+      </div>
+    </div>
+    <div class="footer__bar">
+      <span id="footerGroup">—</span>
+      <span id="footerRights">—</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Paneli i detajeve për çdo sistem -->
+<div class="detail" id="detail" hidden>
+  <div class="detail__backdrop" data-close></div>
+  <div class="detail__panel" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <button class="detail__close" type="button" data-close aria-label="Mbyll">
+      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <div class="detail__scroll" id="detailBody"></div>
+  </div>
+</div>
+
+<script src="content.js"></script>
+<script src="script.js"></script>
+<script src="system.js"></script>
+</body>
+</html>

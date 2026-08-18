@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#10201E"/>
+    <stop offset="100%" stop-color="#091513"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="50%" cy="42%" r="56%">
+    <stop offset="0%" stop-color="#4CB5A7" stop-opacity="0.30"/>
+    <stop offset="55%" stop-color="#4CB5A7" stop-opacity="0.07"/>
+    <stop offset="100%" stop-color="#091513" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#4CB5A7"/>
+    <stop offset="100%" stop-color="#96D6C8"/>
+  </linearGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2="0.4" y2="1">
+    <stop offset="0%" stop-color="#96D6C8" stop-opacity="0.16"/>
+    <stop offset="100%" stop-color="#4CB5A7" stop-opacity="0.05"/>
+  </linearGradient>
+  <linearGradient id="floorfade" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#4CB5A7" stop-opacity="0.16"/>
+    <stop offset="100%" stop-color="#4CB5A7" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#96D6C8" stop-opacity="0.22"/>
+    <stop offset="100%" stop-color="#96D6C8" stop-opacity="0"/>
+  </linearGradient>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M40 0H0V40" fill="none" stroke="#96D6C8" stroke-opacity="0.05" stroke-width="1"/>
+  </pattern>
+  <filter id="soft" x="-25%" y="-25%" width="150%" height="150%">
+    <feGaussianBlur stdDeviation="9"/>
+  </filter>
+</defs>
+
+<rect width="800" height="600" fill="url(#bg)"/>
+<rect width="800" height="600" fill="url(#grid)"/>
+<rect width="800" height="600" fill="url(#glow)"/>
+
+<!-- lobby wall + ceiling -->
+<g stroke="#96D6C8" stroke-opacity="0.13" stroke-width="1.4" fill="none">
+  <path d="M0 96h800"/>
+  <path d="M96 96V470M704 96V470"/>
+  <path d="M40 150h56M704 150h56"/>
+  <path d="M40 300h56M704 300h56"/>
+</g>
+<rect x="96" y="96" width="608" height="374" fill="#10201E" fill-opacity="0.55"/>
+
+<!-- header beam holding the operator -->
+<rect x="150" y="118" width="500" height="34" rx="6" fill="#16302C" stroke="#96D6C8" stroke-opacity="0.28"/>
+<path d="M168 135h180M452 135h180" stroke="#4CB5A7" stroke-opacity="0.5" stroke-width="2" stroke-linecap="round"/>
+<circle cx="400" cy="135" r="7" fill="#4CB5A7"/>
+<circle cx="400" cy="135" r="14" fill="none" stroke="#4CB5A7" stroke-opacity="0.35"/>
+
+<!-- presence sensor cone -->
+<path d="M400 150 L300 300 H500 Z" fill="url(#beam)"/>
+
+<!-- door track -->
+<line x1="150" y1="160" x2="650" y2="160" stroke="#4CB5A7" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/>
+
+<!-- sliding leaves, parted -->
+<g>
+  <rect x="152" y="166" width="168" height="304" rx="4" fill="url(#glass)" stroke="#96D6C8" stroke-opacity="0.4" stroke-width="2"/>
+  <path d="M182 196v244M212 196v244" stroke="#96D6C8" stroke-opacity="0.14" stroke-width="1.5"/>
+  <rect x="300" y="286" width="10" height="70" rx="4" fill="#4CB5A7" fill-opacity="0.8"/>
+</g>
+<g>
+  <rect x="480" y="166" width="168" height="304" rx="4" fill="url(#glass)" stroke="#96D6C8" stroke-opacity="0.4" stroke-width="2"/>
+  <path d="M588 196v244M618 196v244" stroke="#96D6C8" stroke-opacity="0.14" stroke-width="1.5"/>
+  <rect x="490" y="286" width="10" height="70" rx="4" fill="#4CB5A7" fill-opacity="0.8"/>
+</g>
+
+<!-- opening: light spilling through -->
+<rect x="320" y="166" width="160" height="304" fill="#4CB5A7" fill-opacity="0.05"/>
+<path d="M330 470 L400 200 L470 470 Z" fill="#96D6C8" fill-opacity="0.05"/>
+
+<!-- fixed side panels -->
+<rect x="96" y="166" width="52" height="304" fill="#16302C" fill-opacity="0.6" stroke="#96D6C8" stroke-opacity="0.16"/>
+<rect x="652" y="166" width="52" height="304" fill="#16302C" fill-opacity="0.6" stroke="#96D6C8" stroke-opacity="0.16"/>
+
+
+<rect x="0" y="470" width="800" height="130" fill="#091513" fill-opacity="0.55"/>
+<line x1="0" y1="470" x2="800" y2="470" stroke="#96D6C8" stroke-opacity="0.22" stroke-width="1.5"/>
+<rect x="150" y="470" width="500" height="90" fill="url(#floorfade)"/>
+<g stroke="#96D6C8" stroke-opacity="0.07" stroke-width="1">
+  <line x1="0" y1="504" x2="800" y2="504"/>
+  <line x1="0" y1="544" x2="800" y2="544"/>
+</g>
+
+<g opacity="1">
+  <circle cx="120" cy="512" r="4" fill="#4CB5A7"/>
+  <circle cx="120" cy="512" r="9" fill="none" stroke="#4CB5A7" stroke-opacity="0.4" stroke-width="1"/>
+  <path d="M138 509h34M138 516h20" stroke="#4CB5A7" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+</g>
+
+<rect width="800" height="600" fill="none" stroke="#96D6C8" stroke-opacity="0.10" stroke-width="2"/>
+</svg>

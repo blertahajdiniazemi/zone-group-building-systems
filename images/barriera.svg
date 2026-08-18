@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#10201E"/>
+    <stop offset="100%" stop-color="#091513"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="50%" cy="42%" r="56%">
+    <stop offset="0%" stop-color="#4CB5A7" stop-opacity="0.30"/>
+    <stop offset="55%" stop-color="#4CB5A7" stop-opacity="0.07"/>
+    <stop offset="100%" stop-color="#091513" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#4CB5A7"/>
+    <stop offset="100%" stop-color="#96D6C8"/>
+  </linearGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2="0.4" y2="1">
+    <stop offset="0%" stop-color="#96D6C8" stop-opacity="0.16"/>
+    <stop offset="100%" stop-color="#4CB5A7" stop-opacity="0.05"/>
+  </linearGradient>
+  <linearGradient id="floorfade" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#4CB5A7" stop-opacity="0.16"/>
+    <stop offset="100%" stop-color="#4CB5A7" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#96D6C8" stop-opacity="0.22"/>
+    <stop offset="100%" stop-color="#96D6C8" stop-opacity="0"/>
+  </linearGradient>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M40 0H0V40" fill="none" stroke="#96D6C8" stroke-opacity="0.05" stroke-width="1"/>
+  </pattern>
+  <filter id="soft" x="-25%" y="-25%" width="150%" height="150%">
+    <feGaussianBlur stdDeviation="9"/>
+  </filter>
+</defs>
+
+<rect width="800" height="600" fill="url(#bg)"/>
+<rect width="800" height="600" fill="url(#grid)"/>
+<rect width="800" height="600" fill="url(#glow)"/>
+
+<!-- perimeter wall behind the lane -->
+<rect x="0" y="150" width="800" height="150" fill="#10201E" fill-opacity="0.45"/>
+<line x1="0" y1="150" x2="800" y2="150" stroke="#96D6C8" stroke-opacity="0.18" stroke-width="2"/>
+<g stroke="#96D6C8" stroke-opacity="0.1" stroke-width="1.4">
+  <path d="M110 150v150M230 150v150M350 150v150M470 150v150M590 150v150M710 150v150"/>
+</g>
+<line x1="0" y1="300" x2="800" y2="300" stroke="#96D6C8" stroke-opacity="0.14" stroke-width="1.5"/>
+
+<!-- barrier housing -->
+<rect x="120" y="286" width="84" height="176" rx="12" fill="#16302C" stroke="#96D6C8" stroke-opacity="0.4" stroke-width="2.5"/>
+<rect x="140" y="310" width="44" height="56" rx="7" fill="#091513" stroke="#4CB5A7" stroke-opacity="0.5"/>
+<path d="M150 328h24M150 342h16" stroke="#4CB5A7" stroke-opacity="0.7" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="162" cy="400" r="7" fill="#4CB5A7"/>
+<circle cx="162" cy="400" r="15" fill="none" stroke="#4CB5A7" stroke-opacity="0.3" stroke-width="1.5"/>
+<path d="M136 434h52" stroke="#96D6C8" stroke-opacity="0.28" stroke-width="3" stroke-linecap="round"/>
+
+<!-- the arm, down across the lane -->
+<rect x="196" y="336" width="470" height="20" rx="10" fill="url(#teal)"/>
+<g fill="#091513" fill-opacity="0.55">
+  <rect x="272" y="336" width="38" height="20"/>
+  <rect x="376" y="336" width="38" height="20"/>
+  <rect x="480" y="336" width="38" height="20"/>
+  <rect x="584" y="336" width="38" height="20"/>
+</g>
+<!-- arm rest post on the far side -->
+<rect x="656" y="356" width="18" height="106" rx="9" fill="#16302C" stroke="#96D6C8" stroke-opacity="0.3" stroke-width="2"/>
+
+<!-- RFID reader post on the approach -->
+<rect x="40" y="352" width="46" height="110" rx="9" fill="#16302C" stroke="#96D6C8" stroke-opacity="0.32" stroke-width="2"/>
+<rect x="52" y="368" width="22" height="28" rx="5" fill="#091513" stroke="#4CB5A7" stroke-opacity="0.5"/>
+<path d="M92 364a22 22 0 0 1 0 32M104 354a34 34 0 0 1 0 52" fill="none" stroke="#96D6C8" stroke-opacity="0.4" stroke-width="2.4" stroke-linecap="round"/>
+
+<!-- bollards guarding the edge -->
+<g fill="#16302C" stroke="#96D6C8" stroke-opacity="0.26" stroke-width="2">
+  <rect x="712" y="382" width="22" height="80" rx="11"/>
+  <rect x="754" y="382" width="22" height="80" rx="11"/>
+</g>
+
+
+<rect x="0" y="462" width="800" height="138" fill="#091513" fill-opacity="0.55"/>
+<line x1="0" y1="462" x2="800" y2="462" stroke="#96D6C8" stroke-opacity="0.22" stroke-width="1.5"/>
+<rect x="150" y="462" width="500" height="90" fill="url(#floorfade)"/>
+<g stroke="#96D6C8" stroke-opacity="0.07" stroke-width="1">
+  <line x1="0" y1="496" x2="800" y2="496"/>
+  <line x1="0" y1="536" x2="800" y2="536"/>
+</g>
+<g stroke="#96D6C8" stroke-opacity="0.2" stroke-width="4" stroke-linecap="round">
+  <path d="M226 502h70M336 502h70M446 502h70M556 502h70"/>
+</g>
+
+<g opacity="1">
+  <circle cx="60" cy="548" r="4" fill="#4CB5A7"/>
+  <circle cx="60" cy="548" r="9" fill="none" stroke="#4CB5A7" stroke-opacity="0.4" stroke-width="1"/>
+  <path d="M78 545h34M78 552h20" stroke="#4CB5A7" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+</g>
+
+<rect width="800" height="600" fill="none" stroke="#96D6C8" stroke-opacity="0.10" stroke-width="2"/>
+</svg>

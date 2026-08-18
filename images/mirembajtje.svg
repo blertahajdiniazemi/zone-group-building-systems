@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#10201E"/>
+    <stop offset="100%" stop-color="#091513"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="50%" cy="42%" r="56%">
+    <stop offset="0%" stop-color="#4CB5A7" stop-opacity="0.30"/>
+    <stop offset="55%" stop-color="#4CB5A7" stop-opacity="0.07"/>
+    <stop offset="100%" stop-color="#091513" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#4CB5A7"/>
+    <stop offset="100%" stop-color="#96D6C8"/>
+  </linearGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2="0.4" y2="1">
+    <stop offset="0%" stop-color="#96D6C8" stop-opacity="0.16"/>
+    <stop offset="100%" stop-color="#4CB5A7" stop-opacity="0.05"/>
+  </linearGradient>
+  <linearGradient id="floorfade" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#4CB5A7" stop-opacity="0.16"/>
+    <stop offset="100%" stop-color="#4CB5A7" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#96D6C8" stop-opacity="0.22"/>
+    <stop offset="100%" stop-color="#96D6C8" stop-opacity="0"/>
+  </linearGradient>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M40 0H0V40" fill="none" stroke="#96D6C8" stroke-opacity="0.05" stroke-width="1"/>
+  </pattern>
+  <filter id="soft" x="-25%" y="-25%" width="150%" height="150%">
+    <feGaussianBlur stdDeviation="9"/>
+  </filter>
+</defs>
+
+<rect width="800" height="600" fill="url(#bg)"/>
+<rect width="800" height="600" fill="url(#grid)"/>
+<rect width="800" height="600" fill="url(#glow)"/>
+
+<g stroke="#96D6C8" stroke-opacity="0.09" stroke-width="1.4">
+  <path d="M0 110h800M0 500h800"/>
+</g>
+
+<!-- opened control cabinet -->
+<rect x="130" y="90" width="470" height="420" rx="12" fill="#10201E" fill-opacity="0.7" stroke="#96D6C8" stroke-opacity="0.34" stroke-width="2.5"/>
+<rect x="600" y="110" width="86" height="380" rx="8" fill="#16302C" fill-opacity="0.7" stroke="#96D6C8" stroke-opacity="0.22" stroke-width="2"/>
+<circle cx="614" cy="300" r="5" fill="#96D6C8" fill-opacity="0.4"/>
+
+<!-- DIN rail with controllers -->
+<rect x="160" y="140" width="410" height="12" rx="4" fill="#96D6C8" fill-opacity="0.16"/>
+<g>
+  <rect x="170" y="152" width="88" height="96" rx="6" fill="#16302C" stroke="#96D6C8" stroke-opacity="0.34" stroke-width="2"/>
+  <rect x="270" y="152" width="88" height="96" rx="6" fill="#16302C" stroke="#96D6C8" stroke-opacity="0.34" stroke-width="2"/>
+  <rect x="370" y="152" width="88" height="96" rx="6" fill="#16302C" stroke="#96D6C8" stroke-opacity="0.34" stroke-width="2"/>
+  <rect x="470" y="152" width="88" height="96" rx="6" fill="#16302C" stroke="#96D6C8" stroke-opacity="0.34" stroke-width="2"/>
+</g>
+<g fill="#4CB5A7">
+  <circle cx="188" cy="172" r="5"/><circle cx="288" cy="172" r="5"/><circle cx="388" cy="172" r="5"/>
+</g>
+<circle cx="488" cy="172" r="5" fill="#96D6C8" fill-opacity="0.35"/>
+<g stroke="#96D6C8" stroke-opacity="0.3" stroke-width="3" stroke-linecap="round">
+  <path d="M186 226h56M286 226h56M386 226h56M486 226h56"/>
+</g>
+
+<!-- terminal blocks -->
+<rect x="170" y="288" width="388" height="40" rx="6" fill="#16302C" stroke="#96D6C8" stroke-opacity="0.26"/>
+<g stroke="#96D6C8" stroke-opacity="0.3" stroke-width="2">
+  <path d="M196 288v40M228 288v40M260 288v40M292 288v40M324 288v40M356 288v40M388 288v40M420 288v40M452 288v40M484 288v40M516 288v40"/>
+</g>
+
+<!-- organised looms leaving the cabinet -->
+<g fill="none" stroke="url(#teal)" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round">
+  <path d="M196 328v46q0 22 22 22h300"/>
+  <path d="M260 328v70q0 22 22 22h236"/>
+  <path d="M324 328v94q0 22 22 22h172"/>
+</g>
+<g fill="none" stroke="#96D6C8" stroke-opacity="0.25" stroke-width="3" stroke-linecap="round">
+  <path d="M228 328v58q0 22 22 22h268"/>
+  <path d="M292 328v82q0 22 22 22h204"/>
+</g>
+<rect x="516" y="376" width="14" height="96" rx="7" fill="#96D6C8" fill-opacity="0.18"/>
+
+<!-- meter on the bench -->
+<rect x="640" y="400" width="118" height="90" rx="10" fill="#16302C" stroke="#96D6C8" stroke-opacity="0.3" stroke-width="2"/>
+<rect x="656" y="416" width="86" height="34" rx="5" fill="#091513" stroke="#4CB5A7" stroke-opacity="0.4"/>
+<path d="M666 434h30" stroke="#4CB5A7" stroke-width="3" stroke-linecap="round"/>
+<g fill="#96D6C8" fill-opacity="0.22">
+  <rect x="656" y="460" width="24" height="16" rx="3"/>
+  <rect x="688" y="460" width="24" height="16" rx="3"/>
+  <rect x="720" y="460" width="22" height="16" rx="3"/>
+</g>
+
+
+<rect x="0" y="510" width="800" height="90" fill="#091513" fill-opacity="0.55"/>
+<line x1="0" y1="510" x2="800" y2="510" stroke="#96D6C8" stroke-opacity="0.22" stroke-width="1.5"/>
+<rect x="150" y="510" width="500" height="90" fill="url(#floorfade)"/>
+<g stroke="#96D6C8" stroke-opacity="0.07" stroke-width="1">
+  <line x1="0" y1="544" x2="800" y2="544"/>
+  <line x1="0" y1="584" x2="800" y2="584"/>
+</g>
+
+<g opacity="1">
+  <circle cx="150" cy="552" r="4" fill="#4CB5A7"/>
+  <circle cx="150" cy="552" r="9" fill="none" stroke="#4CB5A7" stroke-opacity="0.4" stroke-width="1"/>
+  <path d="M168 549h34M168 556h20" stroke="#4CB5A7" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+</g>
+
+<rect width="800" height="600" fill="none" stroke="#96D6C8" stroke-opacity="0.10" stroke-width="2"/>
+</svg>

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#10201E"/>
+    <stop offset="100%" stop-color="#091513"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="50%" cy="42%" r="56%">
+    <stop offset="0%" stop-color="#4CB5A7" stop-opacity="0.30"/>
+    <stop offset="55%" stop-color="#4CB5A7" stop-opacity="0.07"/>
+    <stop offset="100%" stop-color="#091513" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#4CB5A7"/>
+    <stop offset="100%" stop-color="#96D6C8"/>
+  </linearGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2="0.4" y2="1">
+    <stop offset="0%" stop-color="#96D6C8" stop-opacity="0.16"/>
+    <stop offset="100%" stop-color="#4CB5A7" stop-opacity="0.05"/>
+  </linearGradient>
+  <linearGradient id="floorfade" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#4CB5A7" stop-opacity="0.16"/>
+    <stop offset="100%" stop-color="#4CB5A7" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#96D6C8" stop-opacity="0.22"/>
+    <stop offset="100%" stop-color="#96D6C8" stop-opacity="0"/>
+  </linearGradient>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M40 0H0V40" fill="none" stroke="#96D6C8" stroke-opacity="0.05" stroke-width="1"/>
+  </pattern>
+  <filter id="soft" x="-25%" y="-25%" width="150%" height="150%">
+    <feGaussianBlur stdDeviation="9"/>
+  </filter>
+</defs>
+
+<rect width="800" height="600" fill="url(#bg)"/>
+<rect width="800" height="600" fill="url(#grid)"/>
+<rect width="800" height="600" fill="url(#glow)"/>
+
+<rect x="0" y="0" width="430" height="600" fill="#10201E" fill-opacity="0.5"/>
+<g stroke="#96D6C8" stroke-opacity="0.1" stroke-width="1.4">
+  <path d="M0 120h430M0 380h430M215 0v600"/>
+</g>
+
+<!-- entrance door to the right -->
+<rect x="470" y="70" width="300" height="470" rx="5" fill="url(#glass)" stroke="#96D6C8" stroke-opacity="0.3" stroke-width="2"/>
+<path d="M470 70v470" stroke="#4CB5A7" stroke-opacity="0.45" stroke-width="3"/>
+<path d="M540 130v350M600 130v350" stroke="#96D6C8" stroke-opacity="0.1" stroke-width="1.5"/>
+<rect x="500" y="290" width="12" height="90" rx="6" fill="#4CB5A7" fill-opacity="0.7"/>
+
+<!-- video intercom panel -->
+<rect x="120" y="150" width="196" height="300" rx="20" fill="#16302C" stroke="#96D6C8" stroke-opacity="0.36" stroke-width="2.5"/>
+<rect x="142" y="174" width="152" height="112" rx="10" fill="#091513" stroke="#4CB5A7" stroke-opacity="0.4"/>
+<!-- a caller framed on the screen -->
+<circle cx="218" cy="216" r="17" fill="none" stroke="#96D6C8" stroke-opacity="0.5" stroke-width="2"/>
+<path d="M190 268v-14a28 28 0 0 1 56 0v14" fill="none" stroke="#96D6C8" stroke-opacity="0.5" stroke-width="2"/>
+<circle cx="160" cy="192" r="4" fill="#4CB5A7"/>
+
+<!-- camera lens + speaker + call buttons -->
+<circle cx="218" cy="316" r="15" fill="#091513" stroke="#96D6C8" stroke-opacity="0.45" stroke-width="2"/>
+<circle cx="218" cy="316" r="6" fill="#4CB5A7" fill-opacity="0.8"/>
+<g fill="#96D6C8" fill-opacity="0.22">
+  <rect x="150" y="352" width="60" height="20" rx="5"/>
+  <rect x="226" y="352" width="60" height="20" rx="5"/>
+  <rect x="150" y="384" width="60" height="20" rx="5"/>
+  <rect x="226" y="384" width="60" height="20" rx="5"/>
+</g>
+<rect x="150" y="418" width="136" height="16" rx="8" fill="url(#teal)" fill-opacity="0.7"/>
+
+<!-- release signal running to the door -->
+<path d="M316 300h60a14 14 0 0 1 14 14v40a14 14 0 0 0 14 14h66" fill="none" stroke="#4CB5A7" stroke-opacity="0.4" stroke-width="2" stroke-dasharray="6 7"/>
+
+
+<rect x="0" y="540" width="800" height="60" fill="#091513" fill-opacity="0.55"/>
+<line x1="0" y1="540" x2="800" y2="540" stroke="#96D6C8" stroke-opacity="0.22" stroke-width="1.5"/>
+<rect x="150" y="540" width="500" height="90" fill="url(#floorfade)"/>
+<g stroke="#96D6C8" stroke-opacity="0.07" stroke-width="1">
+  <line x1="0" y1="574" x2="800" y2="574"/>
+  <line x1="0" y1="614" x2="800" y2="614"/>
+</g>
+
+<g opacity="1">
+  <circle cx="120" cy="566" r="4" fill="#4CB5A7"/>
+  <circle cx="120" cy="566" r="9" fill="none" stroke="#4CB5A7" stroke-opacity="0.4" stroke-width="1"/>
+  <path d="M138 563h34M138 570h20" stroke="#4CB5A7" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+</g>
+
+<rect width="800" height="600" fill="none" stroke="#96D6C8" stroke-opacity="0.10" stroke-width="2"/>
+</svg>
