@@ -399,6 +399,15 @@ window.ZGI18N && ZGI18N.add({
     /* ---- system.js ---- */
     "Shko te seksioni:": "Go to section:"
   },
+  /* Form hints. A hint can share its label's Albanian words yet need
+     other English (label "Full name", hint "First and last name"),
+     so the hints are listed here for the placeholder only. */
+  attributes: {
+    placeholder: {
+      "Emri dhe mbiemri": "First and last name",
+      "emri@kompania.com": "name@company.com"
+    }
+  },
   /* Text the page composes while it runs (numbers, counts) */
   patterns: [
     [/^Shko te seksioni: (.+)$/, "Go to section: $T1"]
