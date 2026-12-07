@@ -7,6 +7,9 @@
    ===================================================================== */
 (function () {
   "use strict";
+  /* ZONE GROUP i18n: Albanian text -> visitor's language (zg/zg-i18n.js) */
+  var zgT = (window.ZGI18N && window.ZGI18N.t) || function (s) { return s; };
+
 
   var D = window.ZBS || {};
   var C = D.CONTACT || {};
@@ -561,16 +564,16 @@
     var email = el("qEmail").value.trim();
 
     var lines = [
-      "KËRKESË PËR OFERTË — Zone Building Systems",
+      zgT("KËRKESË PËR OFERTË — Zone Building Systems"),
       "",
-      "Sistemet: " + chosenSystems.join(", "),
-      "Objekti: " + el("qFacility").value,
-      "Emri: " + el("qName").value.trim(),
-      "Telefoni: " + el("qPhone").value.trim()
+      zgT("Sistemet: ") + chosenSystems.join(", "),
+      zgT("Objekti: ") + el("qFacility").value,
+      zgT("Emri: ") + el("qName").value.trim(),
+      zgT("Telefoni: ") + el("qPhone").value.trim()
     ];
     if (email) lines.push("E-mail: " + email);
-    if (city) lines.push("Qyteti: " + city);
-    lines.push("", "Përshkrimi:", el("qMessage").value.trim());
+    if (city) lines.push(zgT("Qyteti: ") + city);
+    lines.push("", zgT("Përshkrimi:"), el("qMessage").value.trim());
     return lines.join("\n");
   }
 
@@ -581,7 +584,7 @@
     sent.hidden = false;
     setText("sentBody", text);
     setText("sentText", channel === "email"
-      ? "Kërkesa u hap në programin tuaj të e-mail-it. Nëse nuk u hap, kopjoni tekstin dhe dërgojeni te " + C.email + "."
+      ? zgT("Kërkesa u hap në programin tuaj të e-mail-it. Nëse nuk u hap, kopjoni tekstin dhe dërgojeni te ") + C.email + "."
       : Q.successText + C.displayPhone + ".");
     sent.scrollIntoView({ block: "center", behavior: "smooth" });
   }
@@ -604,7 +607,7 @@
         if (!validate()) return;
         var text = compose();
         window.location.href = "mailto:" + C.email +
-          "?subject=" + encodeURIComponent("Kërkesë për ofertë — " + chosenSystems.join(", ")) +
+          "?subject=" + encodeURIComponent(zgT("Kërkesë për ofertë — ") + chosenSystems.join(", ")) +
           "&body=" + encodeURIComponent(text);
         showSent(text, "email");
       });
