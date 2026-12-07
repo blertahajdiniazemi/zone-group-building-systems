@@ -1814,7 +1814,9 @@ a.quote__line:hover { background: var(--surface-2); }
   transition: border-color 0.35s var(--glide), background 0.35s var(--glide);
 }
 
-.form__input::placeholder { color: var(--text-faint); }
+/* Form hints: muted but readable (5:1 on the field), same treatment
+   on every Zone Group form. */
+.form__input::placeholder { color: #7E8A88; opacity: 1; }
 
 .form__input:focus {
   outline: none;
